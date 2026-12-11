@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/Button/Button.iml" filepath="$PROJECT_DIR$/Button/Button.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Diaries/Diaries.iml" filepath="$PROJECT_DIR$/Diaries/Diaries.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Estore/Estore.iml" filepath="$PROJECT_DIR$/Estore/Estore.iml" />
+      <module fileurl="file://$PROJECT_DIR$/FirstProject.java/FirstProject.java.iml" filepath="$PROJECT_DIR$/FirstProject.java/FirstProject.java.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/IdeaProjects Original.iml" filepath="$PROJECT_DIR$/.idea/IdeaProjects Original.iml" />
+      <module fileurl="file://$PROJECT_DIR$/datastructures/datastructures.iml" filepath="$PROJECT_DIR$/datastructures/datastructures.iml" />
+    </modules>
+  </component>
+</project>

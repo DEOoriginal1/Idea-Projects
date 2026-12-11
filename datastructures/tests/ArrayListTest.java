@@ -27,5 +27,24 @@ class ArrayListTest {
         assertEquals(1, myArrayList.size());
     }
 
+    @Test
+    public void testThatIfIAddMoreElementsThatSpecifiedMyArrayListSizeStillAcceptsTheElements(){
+        assertTrue(myArrayList.isEmpty());
+
+        myArrayList.add("David");
+        myArrayList.add("John");
+        myArrayList.add("Peter");
+        myArrayList.add("Mary");
+        myArrayList.add("Jane");
+        myArrayList.add("Paul");
+        myArrayList.add("Mark");
+        myArrayList.add("Luke");
+        myArrayList.add("James");
+        myArrayList.add("Simon");
+        myArrayList.add("David");
+
+        assertEquals(11, myArrayList.size());
+    }
+
 
 }

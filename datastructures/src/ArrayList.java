@@ -9,6 +9,7 @@ public class ArrayList {
         elements = new String[arrayListSize];
     }
 
+
     public boolean isEmpty() {
         return numberOfElement == 0;
     }
@@ -18,7 +19,8 @@ public class ArrayList {
             if (numberOfElement == elements.length) {
                 elements = Arrays.copyOf(elements, elements.length * 2);
             }
-            elements[numberOfElement++] = element;
+            elements[numberOfElement] = element;
+            numberOfElement++;
         }
     }
 
