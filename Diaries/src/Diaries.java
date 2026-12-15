@@ -5,9 +5,8 @@ public class Diaries {
 
     private List<Diary> diaries = new ArrayList<>();
 
-    public void add(String username, String password){
-        Diary diary = new Diary("DEO","1234");
-
+    public void add(String username, String password) {
+        Diary diary = new Diary(username, password);
         diaries.add(diary);
     }
 
@@ -24,12 +23,13 @@ public class Diaries {
         return null;
     }
 
-    public void delete(String username, String password){
-        Diary diary = new Diary("DEO", "8381");
+    public void delete(String username, String password) {
+
+        Diary diary = findByUsername(username);
 
         if (diary != null) {
             diaries.remove(diary);
-            System.out.println("Diary deleted successfully!!!");
+            System.out.println("Diary deleted successfully!");
         } else {
             System.out.println("Diary does not exist.");
         }

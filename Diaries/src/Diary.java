@@ -58,11 +58,12 @@ public class Diary {
 
 
     public void createEntry(String title, String body) {
-        if(!isLocked) {
+
+        if (!isLocked) {
             throw new IllegalArgumentException("Unlock Diary");
         }
-        Entry entry = new Entry(1, "Title", "Explanation");
-
+        int id = entries.size() + 1;
+        Entry entry = new Entry(id, title, body);
         entries.add(entry);
     }
 
