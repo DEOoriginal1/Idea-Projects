@@ -8,118 +8,157 @@ public class AccountTest {
     Account account;
 
     @BeforeEach
-    void setUp() {
-        account = new Account("David", "1234");
+    public void setUp() {
+        account = new Account("1000000001", "John", "1234");
     }
 
+    @Test
+    public void testThatAccountStoresItsAccountNumber() {
+        assertEquals("1000000001", account.getAccountNumber());
+    }
 
     @Test
-    void testThatAccountStartsWithZeroBalance() {
+    public void testThatAccountStoresItsOwnersName() {
+        assertEquals("John", account.getName());
+    }
+
+    @Test
+    public void testThatNewAccountHasZeroBalance() {
         assertEquals(0, account.getBalance());
     }
 
     @Test
-    void testThatBalanceIncreasesWhenValidAmountIsDeposited() {
-        account.deposit(5000);
+    public void testThatBalanceIncreasesWhenValidAmountIsDeposited() {
+        account.deposit(500);
 
-        assertEquals(5000, account.getBalance());
+        assertEquals(500, account.getBalance());
     }
 
     @Test
-    void testThatBalanceDoesNotIncreaseWhenNegativeAmountIsDeposited() {
-        account.deposit(-500);
+    public void testThatBalanceDoesNotChangeWhenZeroIsDeposited() {
+        account.deposit(0);
 
         assertEquals(0, account.getBalance());
     }
 
     @Test
-    void testThatBalanceDecreasesWhenWithdrawalIsSuccessful() {
-        account.deposit(5000);
-        account.withdraw("1234", 2000);
+    public void testThatBalanceDoesNotChangeWhenNegativeAmountIsDeposited() {
+        account.deposit(-100);
 
-        assertEquals(3000, account.getBalance());
+        assertEquals(0, account.getBalance());
     }
 
     @Test
-    void testThatWithdrawalFailsWhenIncorrectPinIsProvided() {
-        account.deposit(5000);
-        account.withdraw("9999", 2000);
+    public void testThatBalanceIncreasesWithMultipleDeposits() {
+        account.deposit(500);
+        account.deposit(300);
 
-        assertEquals(5000, account.getBalance());
+        assertEquals(800, account.getBalance());
     }
 
     @Test
-    void testThatWithdrawalFailsWhenAmountIsZero() {
-        account.deposit(5000);
-        account.withdraw("1234", 0);
+    public void testThatBalanceDecreasesWhenValidWithdrawalIsMade() {
+        account.deposit(500);
 
-        assertEquals(5000, account.getBalance());
+        assertTrue(account.withdraw("1234", 200));
+        assertEquals(300, account.getBalance());
     }
 
     @Test
-    void testThatWithdrawalFailsWhenAmountIsNegative() {
-        account.deposit(5000);
-        account.withdraw("1234", -500);
+    public void testThatWithdrawalFailsWhenIncorrectPinIsProvided() {
+        account.deposit(500);
 
-        assertEquals(5000, account.getBalance());
+        assertFalse(account.withdraw("9999", 200));
+        assertEquals(500, account.getBalance());
     }
 
     @Test
-    void testThatWithdrawalFailsWhenBalanceIsInsufficient() {
-        account.deposit(1000);
-        account.withdraw("1234", 2000);
+    public void testThatWithdrawalFailsWhenZeroAmountIsProvided() {
+        account.deposit(500);
 
-        assertEquals(1000, account.getBalance());
+        assertFalse(account.withdraw("1234", 0));
+        assertEquals(500, account.getBalance());
     }
 
     @Test
-    void testThatAccountHolderCanCheckBalanceWithCorrectPin() {
-        account.deposit(5000);
+    public void testThatWithdrawalFailsWhenNegativeAmountIsProvided() {
+        account.deposit(500);
+
+        assertFalse(account.withdraw("1234", -100));
+        assertEquals(500, account.getBalance());
+    }
+
+    @Test
+    public void testThatWithdrawalFailsWhenAmountExceedsAvailableBalance() {
+        account.deposit(500);
+
+        assertFalse(account.withdraw("1234", 600));
+        assertEquals(500, account.getBalance());
+    }
+
+    @Test
+    public void testThatEntireBalanceCanBeWithdrawn() {
+        account.deposit(500);
+
+        assertTrue(account.withdraw("1234", 500));
+        assertEquals(0, account.getBalance());
+    }
+
+    @Test
+    public void testThatCorrectPinAllowsBalanceToBeChecked() {
+        account.deposit(500);
+
         account.checkBalance("1234");
 
-        assertEquals(5000, account.getBalance());
+        assertEquals(500, account.getBalance());
     }
 
     @Test
-    void testThatAccountBalanceRemainsUnchangedWhenIncorrectPinIsUsedToCheckBalance() {
+    public void testThatIncorrectPinDoesNotAllowBalanceToBeChecked() {
+        account.deposit(500);
+
         account.checkBalance("9999");
 
-        assertEquals(0, account.getBalance());
-    }
-
-    @Test
-    void testThatAccountHolderCanChangePinWithCorrectOldPin() {
-        account.changePin("1234", "5678");
-        account.deposit(1000);
-        account.withdraw("5678", 500);
-
         assertEquals(500, account.getBalance());
     }
 
     @Test
-    void testThatPinDoesNotChangeWhenIncorrectOldPinIsProvided() {
+    public void testThatPinDoesNotChangeWhenIncorrectOldPinIsProvided() {
+        account.deposit(500);
+
         account.changePin("9999", "5678");
-        account.deposit(1000);
-        account.withdraw("5678", 500);
 
-        assertEquals(1000, account.getBalance());
+        assertFalse(account.withdraw("5678", 100));
+        assertTrue(account.withdraw("1234", 100));
     }
 
     @Test
-    void testThatPinDoesNotChangeWhenNewPinIsNull() {
+    public void testThatPinDoesNotChangeWhenNewPinIsNull() {
+        account.deposit(500);
+
         account.changePin("1234", null);
-        account.deposit(1000);
-        account.withdraw("1234", 500);
 
-        assertEquals(500, account.getBalance());
+        assertFalse(account.withdraw("5678", 100));
+        assertTrue(account.withdraw("1234", 100));
     }
 
     @Test
-    void testThatPinDoesNotChangeWhenNewPinHasInvalidLength() {
-        account.changePin("1234", "567");
-        account.deposit(1000);
-        account.withdraw("1234", 500);
+    public void testThatPinDoesNotChangeWhenNewPinHasInvalidLength() {
+        account.deposit(500);
 
-        assertEquals(500, account.getBalance());
+        account.changePin("1234", "567");
+
+        assertFalse(account.withdraw("567", 100));
+        assertTrue(account.withdraw("1234", 100));
+    }
+
+    @Test
+    public void testThatPinChangesWhenCorrectOldPinAndValidNewPinAreProvided() {
+        account.deposit(500);
+
+        account.changePin("1234", "5678");
+
+        assertFalse(account.withdraw("1234", 100));
+        assertTrue(account.withdraw("5678", 100));
     }
 }

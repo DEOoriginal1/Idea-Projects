@@ -1,13 +1,23 @@
 public class Account {
 
+    private String accountNumber;
     private String name;
     private int balance;
     private String pin;
 
-    public Account(String name, String pin) {
+    public Account(String accountNumber, String name, String pin) {
+        this.accountNumber = accountNumber;
         this.name = name;
         this.pin = pin;
         this.balance = 0;
+    }
+
+    public String getAccountNumber() {
+        return accountNumber;
+    }
+
+    public String getName() {
+        return name;
     }
 
     public int getBalance() {
@@ -23,24 +33,25 @@ public class Account {
         }
     }
 
-    public void withdraw(String pin, int amount) {
+    public boolean withdraw(String pin, int amount) {
         if (!this.pin.equals(pin)) {
             System.out.println("Incorrect PIN.");
-            return;
+            return false;
         }
 
         if (amount <= 0) {
             System.out.println("Invalid withdrawal amount.");
-            return;
+            return false;
         }
 
         if (amount > balance) {
             System.out.println("Insufficient funds.");
-            return;
+            return false;
         }
 
         balance -= amount;
         System.out.println("Withdrawal successful.");
+        return true;
     }
 
     public void checkBalance(String pin) {
