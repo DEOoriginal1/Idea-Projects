@@ -1,79 +1,113 @@
 public class Account {
 
-    private String accountNumber;
+    private int accountNumber;
     private String name;
     private int balance;
     private String pin;
+    private int failedPinAttempts;
+    private boolean locked;
 
-    public Account(String accountNumber, String name, String pin) {
+    public Account(int accountNumber, String name, String pin) {
         this.accountNumber = accountNumber;
         this.name = name;
         this.pin = pin;
         this.balance = 0;
-    }
-
-    public String getAccountNumber() {
-        return accountNumber;
-    }
-
-    public String getName() {
-        return name;
+        this.failedPinAttempts = 0;
+        this.locked = false;
     }
 
     public int getBalance() {
         return balance;
     }
 
-    public void deposit(int amount) {
-        if (amount > 0) {
-            balance += amount;
-            System.out.println("Deposit successful.");
-        } else {
-            System.out.println("Invalid deposit amount.");
+    public boolean isLocked() {
+        return locked;
+    }
+
+    public int getAccountNumber() {
+        return accountNumber;
+    }
+
+    public void validateAccountNumber(int enteredAccountNumber) {
+        if (enteredAccountNumber != accountNumber) {
+            throw new IllegalArgumentException("Invalid account number.");
         }
     }
 
-    public boolean withdraw(String pin, int amount) {
-        if (!this.pin.equals(pin)) {
-            System.out.println("Incorrect PIN.");
-            return false;
+    public void validatePin(String enteredPin) {
+        if (locked) {
+            throw new SecurityException("Your account is locked.");
         }
 
+        if (enteredPin == null || !pin.equals(enteredPin)) {
+            failedPinAttempts++;
+
+            int remainingAttempts = 3 - failedPinAttempts;
+
+            System.out.println(
+                    "Incorrect PIN. You have " + remainingAttempts + " attempt(s) remaining."
+            );
+
+            if (failedPinAttempts >= 3) {
+                locked = true;
+                throw new SecurityException("Your account has been locked after three incorrect PIN attempts.");
+            }
+
+            throw new SecurityException("Incorrect PIN.");
+        }
+
+        failedPinAttempts = 0;
+    }
+
+    public void deposit(int enteredAccountNumber, int amount) {
+        validateAccountNumber(enteredAccountNumber);
+
         if (amount <= 0) {
-            System.out.println("Invalid withdrawal amount.");
-            return false;
+            throw new IllegalArgumentException("Deposit amount must be greater than zero.");
+        }
+
+        balance += amount;
+    }
+
+    public void withdraw(int enteredAccountNumber, int amount, String enteredPin) {
+        validateAccountNumber(enteredAccountNumber);
+        validatePin(enteredPin);
+
+        if (amount <= 0) {
+            throw new IllegalArgumentException("Withdrawal amount must be greater than zero.");
         }
 
         if (amount > balance) {
-            System.out.println("Insufficient funds.");
-            return false;
+            throw new IllegalStateException("Insufficient funds.");
         }
 
         balance -= amount;
-        System.out.println("Withdrawal successful.");
-        return true;
     }
 
-    public void checkBalance(String pin) {
-        if (this.pin.equals(pin)) {
-            System.out.println("Your balance is: " + balance);
-        } else {
-            System.out.println("Incorrect PIN.");
-        }
+    public int checkBalance(int enteredAccountNumber, String enteredPin) {
+        validateAccountNumber(enteredAccountNumber);
+        validatePin(enteredPin);
+
+        return balance;
     }
 
-    public void changePin(String oldPin, String newPin) {
-        if (!this.pin.equals(oldPin)) {
-            System.out.println("Incorrect old PIN.");
-            return;
-        }
-
-        if (newPin == null || newPin.length() != 4) {
-            System.out.println("PIN must be 4 characters.");
-            return;
-        }
+    public void changePin(int enteredAccountNumber, String oldPin, String newPin) {
+        validateAccountNumber(enteredAccountNumber);
+        validatePin(oldPin);
+        validateNewPin(newPin);
 
         this.pin = newPin;
-        System.out.println("PIN successfully changed.");
+    }
+
+    public void validateNewPin(String newPin) {
+        if (newPin == null || newPin.length() != 4) {
+            throw new IllegalArgumentException("PIN must contain exactly four digits.");
+        }
+
+        for (int index = 0; index < newPin.length(); index++) {
+            if (!Character.isDigit(newPin.charAt(index))) {
+                throw new IllegalArgumentException("PIN must contain only digits.");
+            }
+        }
     }
 }
