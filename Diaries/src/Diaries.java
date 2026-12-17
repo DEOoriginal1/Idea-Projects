@@ -31,7 +31,7 @@ public class Diaries {
             diaries.remove(diary);
             System.out.println("Diary deleted successfully!");
         } else {
-            System.out.println("Diary does not exist.");
+            throw new IllegalArgumentException("Diary does not exist.");
         }
     }
 

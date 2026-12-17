@@ -81,7 +81,7 @@ public class Diary {
             entries.remove(entry);
             System.out.println("Entry deleted successfully!!!");
         } else {
-            System.out.println("Entry does not exist.");
+            throw new IllegalArgumentException("Entry does not exist.");
         }
     }
 
