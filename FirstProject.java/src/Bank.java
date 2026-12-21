@@ -5,15 +5,11 @@ public class Bank {
     private int nextAccountNumber = 1000000000;
 
     private ArrayList<Account> accounts = new ArrayList<>();
-    private ArrayList<Integer> accountNumbers = new ArrayList<>();
-    private ArrayList<String> accountNames = new ArrayList<>();
 
     public Account createAccount(String name, String pin) {
         Account account = new Account(nextAccountNumber++, name, pin);
 
         accounts.add(account);
-        accountNumbers.add(account.getAccountNumber());
-        accountNames.add(name);
 
         return account;
     }
