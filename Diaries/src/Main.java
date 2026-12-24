@@ -6,11 +6,11 @@ public class Main {
     private static Diaries diaries = new Diaries();
 
     public static void main(String[] args) {
+        mainMenu();
 
-        boolean running = true;
+    }
 
-        while (running) {
-
+        public static void mainMenu(){
             System.out.println(""" 
                       ============= DIARY APPLICATION ============
                                     1. Create Diary.
@@ -32,14 +32,16 @@ public class Main {
                 case "3" -> deleteDiary();
 
                 case "4" -> {
-                    running = false;
                     System.out.println("Thank you for using the Diary Application!");
                 }
 
-                default -> System.out.println("Invalid option. Try again.");
+                default -> {
+                    System.out.println("Invalid option. Try again.");
+                    mainMenu();
+                }
+
             }
         }
-    }
 
     private static void createDiary() {
 
@@ -50,6 +52,7 @@ public class Main {
 
         if (diaries.findByUsername(username) != null) {
             System.out.println("Username already exists.");
+            mainMenu();
             return;
         }
 
@@ -59,6 +62,7 @@ public class Main {
         diaries.add(username, password);
 
         System.out.println("Diary created successfully!");
+        mainMenu();
     }
 
     private static void login() {
@@ -72,7 +76,7 @@ public class Main {
 
         if (diary == null) {
             System.out.println("Diary does not exist.");
-            return;
+            mainMenu();
         }
 
         System.out.print("Enter password: ");
@@ -85,6 +89,7 @@ public class Main {
         } catch (IllegalArgumentException DEO) {
             System.out.println(DEO.getMessage());
         }
+        mainMenu();
     }
 
     private static void deleteDiary() {
@@ -98,7 +103,6 @@ public class Main {
 
         if (diary == null) {
             System.out.println("Diary does not exist.");
-            return;
         }
 
         System.out.print("Enter password: ");
@@ -113,12 +117,10 @@ public class Main {
         } catch (IllegalArgumentException DEO) {
             System.out.println(DEO.getMessage());
         }
+        mainMenu();
     }
 
     private static void diaryMenu(Diary diary) {
-        boolean loggedIn = true;
-        while (loggedIn) {
-
             System.out.println("""
                         ============== DIARY MENU ===============
                             1. Unlock Diary.
@@ -148,13 +150,18 @@ public class Main {
                     }
                 }
 
-                case "2" -> diary.lockDiary();
+                case "2" -> {
+                    diary.lockDiary();
+                    mainMenu();
+                }
 
                 case "3" -> createEntry(diary);
 
                 case "4" -> updateEntry(diary);
 
+
                 case "5" -> findEntry(diary);
+
 
                 case "6" -> deleteEntry(diary);
 
@@ -164,14 +171,13 @@ public class Main {
 
                 case "8" -> {
                     diary.lockDiary();
-                    loggedIn = false;
                     System.out.println("Logged out successfully!");
+                    mainMenu();
                 }
 
                 default -> System.out.println("Invalid option. Try again.");
             }
         }
-    }
 
     private static void createEntry(Diary diary) {
 
@@ -190,6 +196,7 @@ public class Main {
         } catch (IllegalArgumentException DEO) {
             System.out.println(DEO.getMessage());
         }
+        diaryMenu(diary);
     }
 
     private static void updateEntry(Diary diary) {
@@ -212,6 +219,7 @@ public class Main {
         } catch (IllegalArgumentException exception) {
             System.out.println(exception.getMessage());
         }
+        diaryMenu(diary);
     }
 
     private static void findEntry(Diary diary) {
@@ -239,6 +247,7 @@ public class Main {
         } catch (IllegalArgumentException DEO) {
             System.out.println(DEO.getMessage());
         }
+        diaryMenu(diary);
     }
 
     private static void deleteEntry(Diary diary) {
@@ -255,5 +264,6 @@ public class Main {
         } catch (IllegalArgumentException DEO) {
             System.out.println(DEO.getMessage());
         }
+        diaryMenu(diary);
     }
 }
